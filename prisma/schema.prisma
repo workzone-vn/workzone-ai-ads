@@ -307,6 +307,7 @@ model Conversation {
   analysisNote   String?
   analyzedAt     DateTime?
 
+  @@index([psid]) // webhook lookup by psid (Infra 28/12)
   @@index([clientId, updatedTime]) // foreign key: filter "conversation: { clientId }", client deletion, conversation list
 }
 
