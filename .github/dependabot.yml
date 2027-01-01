@@ -7,6 +7,7 @@
 version: 2
 updates:
   - package-ecosystem: "github-actions"
+    rebase-strategy: "disabled"
     directory: "/"
     schedule:
       interval: "monthly"
@@ -19,7 +20,17 @@ updates:
       github_actions:
         patterns:
           - "*"
+      github_actions_bao_mat:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      github_actions_major:
+        patterns:
+          - "*"
+        update-types:
+          - "major"
   - package-ecosystem: "npm"
+    rebase-strategy: "disabled"
     directory: "/"
     schedule:
       interval: "monthly"
@@ -35,7 +46,17 @@ updates:
         update-types:
           - "minor"
           - "patch"
+      npm_bao_mat:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      npm_major:
+        patterns:
+          - "*"
+        update-types:
+          - "major"
   - package-ecosystem: "docker"
+    rebase-strategy: "disabled"
     directory: "/"
     schedule:
       interval: "monthly"
@@ -51,3 +72,12 @@ updates:
         update-types:
           - "minor"
           - "patch"
+      docker_bao_mat:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      docker_major:
+        patterns:
+          - "*"
+        update-types:
+          - "major"
