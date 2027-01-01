@@ -39,6 +39,13 @@ updates:
     open-pull-requests-limit: 2
     commit-message:
       prefix: "deps"
+    ignore:
+      - dependency-name: "typescript"
+        versions: [">=7"]
+      - dependency-name: "@prisma/client"
+        versions: [">=7"]
+      - dependency-name: "prisma"
+        versions: [">=7"]
     groups:
       npm_minor_patch:
         patterns:
